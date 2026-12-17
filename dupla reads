@@ -1,0 +1,1290 @@
+# Copie para .env (local) ou cadastre estas variáveis no painel da hospedagem
+SESSION_SECRET=troque-por-uma-frase-longa-e-aleatoria
+USER1_EMAIL=voce@email.com
+USER1_NAME=Seu nome
+USER1_PASSWORD=senha-forte-1
+USER2_EMAIL=ela@email.com
+USER2_NAME=Nome dela
+USER2_PASSWORD=senha-forte-2
+# Onde o banco SQLite fica salvo (em hospedagem, aponte para o disco persistente)
+DATA_DIR=./data
+# Opcional: chave do Google Books (aumenta o limite de buscas)
+# GOOGLE_BOOKS_KEY=
+
+node_modules
+data
+.env
+
+FROM node:22-slim
+WORKDIR /app<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Dupla Reads</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4ec;--card:#fffaf5;--ink:#4a2f27;--mut:#8a6d63;--p1:#f6d5d9;--p2:#c9788a;--wine:#7a2438;--on:#fff;--line:#ecd9d0;--sh:0 6px 20px #7a24381a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1b18;--card:#3a2723;--ink:#f6e6dc;--mut:#c9a99d;--p1:#5a3039;--p2:#e59aaa;--wine:#f0a3b3;--on:#2a1b18;--line:#553a34;--sh:0 6px 20px #0006;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1b18;--card:#3a2723;--ink:#f6e6dc;--mut:#c9a99d;--p1:#5a3039;--p2:#e59aaa;--wine:#f0a3b3;--on:#2a1b18;--line:#553a34;--sh:0 6px 20px #0006;color-scheme:dark}
+html,body{height:auto}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:10px 18px}
+.logo{font:600 22px 'Playfair Display',Georgia,serif;color:var(--wine);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:500}
+nav a.on,nav a:hover{background:var(--p1);color:var(--wine)}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:18px}
+.hero{text-align:center;padding:30px 16px;background:linear-gradient(135deg,var(--p1),var(--card));border-radius:28px;margin-bottom:18px}
+.hero h1{font-size:clamp(28px,6vw,44px);color:var(--wine)}.hero p{font-style:italic;color:var(--mut);max-width:520px;margin:10px auto 0;font-family:'Playfair Display',Georgia,serif}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.stat{text-align:center}.stat b{display:block;font:600 34px 'Playfair Display',Georgia,serif;color:var(--wine)}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:8px}
+.mini{display:flex;gap:14px;align-items:center}.mini .cv{width:70px;flex:none}
+.cv img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;box-shadow:var(--sh);display:block}
+.ph{background:linear-gradient(160deg,var(--p2),var(--wine));color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font:600 13px 'Playfair Display',Georgia,serif}
+.short{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.btn{border:0;cursor:pointer;border-radius:99px;padding:9px 18px;font:600 14px Inter,sans-serif;background:var(--wine);color:var(--on);text-decoration:none;display:inline-block;text-align:center;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.alt{background:var(--p1);color:var(--wine)}.btn.sm{padding:5px 12px;font-size:12px}.btn.red{background:#a12b2b;color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
+.bar input{flex:2 1 200px;width:auto}.bar select{flex:1 1 130px;width:auto}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--sh);transition:transform .2s}.bk:hover{transform:translateY(-4px) rotate(-.4deg)}
+.bk h3{font-size:15px;margin:8px 0 0}.bk p{margin:0;color:var(--mut);font-size:13px}.bk .act{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--p1);color:var(--wine);margin-top:6px;font-weight:600}
+.empty{text-align:center;padding:40px 16px;color:var(--mut)}.empty .big{font-size:40px}
+#modal{position:fixed;inset:0;background:#2a1b1899;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px;z-index:20}
+#modal.on{display:flex}#modal .card{max-width:520px;width:100%;margin:auto}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 3px;font-weight:600}.row{display:flex;gap:10px}.row>*{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--wine);color:var(--on);padding:10px 18px;border-radius:99px;opacity:0;transition:.3s;pointer-events:none;z-index:30;max-width:90vw}#toast.on{opacity:1}
+.det{display:grid;grid-template-columns:150px 1fr;gap:20px;margin-bottom:16px}
+@media(max-width:560px){.det{grid-template-columns:100px 1fr}}
+.star{background:none;border:0;font-size:24px;color:var(--p2);cursor:pointer;padding:0 2px}
+.note{border-left:3px solid var(--p2);padding:6px 12px;margin:10px 0;background:var(--bg);border-radius:0 12px 12px 0}.note small{color:var(--mut)}
+.stage{min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center}
+.slot{animation:pop .12s ease;width:140px}@keyframes pop{from{transform:scale(.85);opacity:.4}to{transform:none;opacity:1}}
+.reveal{animation:in .6s ease;display:flex;gap:20px;text-align:left;align-items:flex-start;flex-wrap:wrap;justify-content:center}.reveal .cv{width:150px}
+</style></head><body>
+<header><a class="logo" href="#inicio">📖 Dupla Reads</a><nav id="nav"></nav><button class="btn alt sm" id="out" style="display:none" onclick="logout()">Sair</button></header>
+<main id="view"><div class="empty">Abrindo a biblioteca…</div></main>
+<div id="modal"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me,books=[],names={},members=[],allowed=false,loaded=false,spinning=false,drawn=null,watchId=null,unN=null,notes=[],F={q:'',st:'',g:''};
+const ST={disponivel:'Disponível',escolhido:'Lendo agora',concluido:'Concluído'};
+const Q=['Um bom livro lido a duas vira conversa para a vida toda.','Toda estante guarda uma promessa de tarde tranquila.','Ler junto é caminhar lado a lado por mundos diferentes.','Entre uma página e outra, cabe um café e uma boa confissão.','Há livros que escolhem a gente; outros, o acaso entrega.'];
+const nm=id=>id===me.id?'Você':(names[id]||'Leitora'),fd=d=>d?new Date(d).toLocaleDateString('pt-BR'):'';
+const avg=b=>{const v=Object.values(b.ratings||{});return v.length?v.reduce((a,c)=>a+c,0)/v.length:0},stars=n=>{n=Math.round(n);return'★'.repeat(n)+'☆'.repeat(5-n)};
+const cur=()=>books.filter(b=>b.status==='escolhido').sort((a,b)=>(b.chosenAt||'')<(a.chosenAt||'')?-1:1);
+const cov=b=>b.cover&&/^(data:image\/|https:\/\/)/.test(b.cover)?`<img src="${e(b.cover)}" alt="" referrerpolicy="no-referrer">`:`<div class="ph"><span>${e(b.title)}</span></div>`;
+function toast(t){const x=$('#toast');x.textContent=t;x.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove('on'),3200)}
+function modal(h){const m=$('#modal');m.innerHTML=`<div class="card">${h}</div>`;m.classList.add('on')}
+function closeM(){$('#modal').classList.remove('on');$('#modal').innerHTML=''}
+let cb=null;function ask(msg,ok,fn){cb=fn;modal(`<h3>${msg}</h3><p style="color:var(--mut)">Essa ação não pode ser desfeita.</p><div class="row" style="margin-top:14px"><button class="btn alt" data-a="close">Cancelar</button><button class="btn red" data-a="yes">${ok}</button></div>`)}
+async function W(fn,okMsg){try{await fn();if(okMsg)toast(okMsg);return true}catch(x){if(x.message!=='login')toast('Não consegui salvar agora. Confira sua conexão e tente de novo.');return false}}
+
+async function api(m,u,b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+ if(r.status===401&&u!=='/api/login'){me=null;allowed=false;loginView();throw new Error('login')}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'erro');return j}
+const col=c=>encodeURIComponent(c);
+const bookRef=id=>({set:d=>api('PUT',`/api/doc?col=books&id=${id}`,d),update:d=>api('PATCH',`/api/doc?col=books&id=${id}`,d),delete:()=>api('DELETE',`/api/doc?col=books&id=${id}`)});
+function sub(c,fn){let last='',stop=false,t;const run=async()=>{if(stop)return;try{const r=await fetch('/api/docs?col='+col(c));if(r.status===401){loginView();return}const txt=await r.text();if(txt!==last){last=txt;fn(JSON.parse(txt))}}catch(_){}t=setTimeout(run,4000)};run();return()=>{stop=true;clearTimeout(t)}}
+function loginView(){$('#nav').innerHTML='';$('#view').innerHTML=`<div class="card" style="max-width:380px;margin:40px auto;text-align:center"><h1 style="color:var(--wine)">📖 Dupla Reads</h1><p style="color:var(--mut)">Biblioteca particular. Entre com seu e-mail e senha.</p><label style="text-align:left">E-mail</label><input id="le" type="email" autocomplete="username"><label style="text-align:left">Senha</label><input id="lp" type="password" autocomplete="current-password"><p id="lerr" style="color:#a12b2b;min-height:20px"></p><button class="btn" id="lb">Entrar</button></div>`;
+ const go=async()=>{try{await api('POST','/api/login',{email:$('#le').value,password:$('#lp').value});await boot()}catch(x){$('#lerr').textContent=x.message}};
+ $('#lb').onclick=go;$('#lp').onkeydown=ev=>{if(ev.key==='Enter')go()}}
+async function boot(){
+ try{const m=await api('GET','/api/me');me={id:m.id,name:m.name};members=m.members.map(x=>x.id);m.members.forEach(x=>names[x.id]=x.name);allowed=true;$('#out').style.display='';if(!boot.s){boot.s=1;startBooks()}draw()}
+ catch(x){if(x.message!=='login')$('#view').innerHTML='<div class="empty">Não foi possível conectar ao servidor.</div>'}}
+async function logout(){await api('POST','/api/logout',{}).catch(()=>{});location.reload()}
+boot();
+function startBooks(){sub('books',r=>{books=r;loaded=true;draw()})}
+window.onhashchange=()=>{document.activeElement?.blur?.();draw()};
+
+/* ---------- views ---------- */
+function draw(){
+ if(!me)return;const h=location.hash.slice(1)||'inicio',v=$('#view');
+ const L=[['inicio','Início'],['estante','Nossa Estante'],['sorteio','Sorteador'],['leitura','Leitura atual'],['retro','Retrospectivas']];
+ $('#nav').innerHTML=L.map(([k,t])=>`<a href="#${k}" class="${h===k?'on':''}">${t}</a>`).join('');
+ if(!allowed){v.innerHTML='<div class="empty"><div class="big">🔒</div><h2>Estante privada</h2><p>Esta biblioteca é só para as duas leitoras autorizadas.</p></div>';return}
+ if(!loaded){v.innerHTML='<div class="empty">Folheando as páginas…</div>';return}
+ const ae=document.activeElement;
+ if(ae&&v.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)){if(h==='estante')grid();return}
+ if(spinning&&h==='sorteio')return;
+ if(h!=='livro-'+watchId&&h!=='leitura')unwatch();
+ if(h==='estante'){v.innerHTML=vShelf();grid()}
+ else if(h==='sorteio')v.innerHTML=vSort();
+ else if(h==='leitura'){const c=cur()[0];v.innerHTML=c?vDetail(c)+(cur().length>1?`<div class="card"><div class="lbl">Também em leitura</div>${cur().slice(1).map(b=>`<a href="#livro-${b.id}">${e(b.title)}</a> `).join(' · ')}</div>`:''):empty('📚','Nenhuma leitura em andamento','Sorteie um livro da estante para começar.','<a class="btn" href="#sorteio">Ir ao sorteador</a>');if(c)watch(c.id)}
+ else if(h.startsWith('livro-')){const b=books.find(x=>x.id===h.slice(6));v.innerHTML=b?vDetail(b):empty('🔍','Livro não encontrado','Ele pode ter sido excluído.','<a class="btn" href="#estante">Voltar à estante</a>');if(b)watch(b.id)}
+ else if(h==='retro')v.innerHTML=vRetro();
+ else v.innerHTML=vHome();
+}
+const empty=(i,t,s,x='')=>`<div class="empty"><div class="big">${i}</div><h3>${t}</h3><p>${s}</p>${x}</div>`;
+function vHome(){
+ const c=cur()[0],n=books.find(b=>b.next&&b.status==='disponivel'),av=books.filter(b=>b.status==='disponivel').length,dn=books.filter(b=>b.status==='concluido').length;
+ const mini=(b,t,x)=>`<div class="card"><div class="lbl">${t}</div>${b?`<a class="mini" href="#livro-${b.id}" style="text-decoration:none;color:inherit"><div class="cv">${cov(b)}</div><div><h3>${e(b.title)}</h3><p style="margin:2px 0;color:var(--mut)">${e(b.author)}</p></div></a>`:`<p style="color:var(--mut)">${x}</p>`}</div>`;
+ return`<section class="hero"><h1>Olá, ${e(me.name.split(' ')[0])} 🌸</h1><p>“${Q[Math.floor(Date.now()/864e5)%Q.length]}”</p></section>
+ <div class="grid2">${mini(c,'Lendo agora','Nada em andamento. Que tal sortear?')}${mini(n,'Próxima leitura','Marque uma próxima leitura na estante.')}</div>
+ <div class="stats"><div class="card stat"><b>${av}</b>livros disponíveis</div><div class="card stat"><b>${dn}</b>livros concluídos</div></div>
+ <div class="short"><a class="btn" href="#estante">📚 Estante</a><a class="btn" href="#sorteio">🎲 Sorteador</a><a class="btn" href="#leitura">📖 Leitura atual</a><a class="btn" href="#retro">🎀 Retrospectivas</a></div>`}
+function vShelf(){return`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px"><h2>Nossa Estante</h2><button class="btn" data-a="add">+ Adicionar livro</button></div>
+ <div class="bar"><input id="q" placeholder="Buscar por título ou autor" value="${e(F.q)}"><select id="fs"><option value="">Todos os status</option>${Object.entries(ST).map(([k,t])=>`<option value="${k}" ${F.st===k?'selected':''}>${t}</option>`).join('')}</select><select id="fg"><option value="">Todos os gêneros</option>${[...new Set(books.map(b=>b.genre).filter(Boolean))].sort().map(g=>`<option ${F.g===g?'selected':''}>${e(g)}</option>`).join('')}</select></div><div id="grid"></div>`}
+function grid(){
+ const q=F.q.toLowerCase(),r=books.filter(b=>(!q||(b.title+' '+b.author).toLowerCase().includes(q))&&(!F.st||b.status===F.st)&&(!F.g||b.genre===F.g)).sort((a,b)=>a.title.localeCompare(b.title));
+ $('#grid').innerHTML=!books.length?empty('📚','Sua estante está vazia','Cadastre o primeiro livro de vocês.','<button class="btn" data-a="add">+ Adicionar livro</button>'):!r.length?empty('🔎','Nada encontrado','Tente outros filtros.'):`<div class="books">${r.map(b=>`<article class="bk"><a href="#livro-${b.id}" class="cv" style="display:block">${cov(b)}</a><h3>${e(b.title)}</h3><p>${e(b.author)}</p><span class="tag">${ST[b.status]||''}${b.next&&b.status==='disponivel'?' · próxima':''}</span><div class="act"><button class="btn alt sm" data-a="edit" data-id="${b.id}">Editar</button>${b.status==='disponivel'?`<button class="btn alt sm" data-a="next" data-id="${b.id}">${b.next?'Tirar de próxima':'Próxima'}</button>`:`<button class="btn alt sm" data-a="ret" data-id="${b.id}">Devolver</button>`}<button class="btn red sm" data-a="del" data-id="${b.id}">Excluir</button></div></article>`).join('')}</div>`}
+function vSort(){const n=books.filter(b=>b.status==='disponivel').length;
+ return`<h2 style="margin-bottom:14px">Sorteador</h2><div class="card" style="text-align:center"><p style="color:var(--mut)">${n} livro(s) disponível(is) para o sorteio. Livros escolhidos ou concluídos ficam de fora.</p><div class="stage" id="stage">${n?'<span style="font-size:60px">🎲</span>':empty('📭','Nenhum livro disponível','Cadastre livros ou devolva algum à estante.','<a class="btn" href="#estante">Ir à estante</a>')}</div>${n?'<button class="btn" id="spinb" data-a="spin">Sortear!</button>':''}</div>`}
+function vDetail(b){
+ const pg=b.pages?`<label>Página atual (de ${b.pages})</label><input type="number" min="0" max="${b.pages}" value="${b.page||0}" data-a="page" data-id="${b.id}">`:'';
+ return`<div class="det"><div class="cv">${cov(b)}</div><div><h1 style="font-size:28px">${e(b.title)}</h1><p style="color:var(--mut);margin:4px 0">${e(b.author)}</p><p style="font-size:13px;color:var(--mut)">${[b.genre,b.year,b.pages&&b.pages+' págs.',b.chapters&&b.chapters+' caps.'].filter(Boolean).map(e).join(' · ')}</p><span class="tag">${ST[b.status]}</span> <small style="color:var(--mut)">${b.chosenAt?'escolhido em '+fd(b.chosenAt):''} ${b.finishedAt?'· concluído em '+fd(b.finishedAt):''}</small><p>${e(b.synopsis)||'<i style="color:var(--mut)">Sem sinopse.</i>'}</p>${b.status==='escolhido'?pg:''}
+ <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">${b.status==='escolhido'?`<button class="btn" data-a="done" data-id="${b.id}">✓ Concluí a leitura</button>`:''}${b.status!=='disponivel'?`<button class="btn alt" data-a="ret" data-id="${b.id}">Devolver à estante</button>`:''}<button class="btn alt" data-a="edit" data-id="${b.id}">Editar</button></div></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="lbl">Avaliações</div>${members.map(i=>`<div>${e(nm(i))}: ${i===me.id?[1,2,3,4,5].map(n=>`<button class="star" data-a="rate" data-id="${b.id}" data-n="${n}">${n<=(b.ratings?.[me.id]||0)?'★':'☆'}</button>`).join(''):`<span style="color:var(--p2);font-size:20px">${stars(b.ratings?.[i]||0)}</span>`}</div>`).join('')}</div>
+ <div class="card"><div class="lbl">Anotações e comentários</div><textarea id="nt" rows="3" placeholder="Escreva uma anotação, trecho ou comentário…"></textarea><button class="btn" style="margin-top:8px" data-a="note" data-id="${b.id}">Salvar anotação</button><div id="notes"></div></div>`}
+function vRetro(){
+ const dn=books.filter(b=>b.status==='concluido'),ys=[...new Set(dn.map(b=>b.finishedAt?.slice(0,4)||'Sem data'))].sort().reverse();
+ if(!dn.length)return empty('🎀','Ainda sem retrospectiva','Conclua uma leitura para ela aparecer aqui.','<a class="btn" href="#leitura">Leitura atual</a>');
+ const y=ys.includes(F.y)?F.y:ys[0],l=dn.filter(b=>(b.finishedAt?.slice(0,4)||'Sem data')===y).sort((a,b)=>(a.finishedAt||'')<(b.finishedAt||'')?-1:1);
+ const pg=l.reduce((a,b)=>a+(b.pages||0),0),rt=l.filter(avg),av=rt.length?rt.reduce((a,b)=>a+avg(b),0)/rt.length:0;
+ const gc={};l.forEach(b=>b.genre&&(gc[b.genre]=(gc[b.genre]||0)+1));const tg=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0],best=[...rt].sort((a,b)=>avg(b)-avg(a))[0];
+ return`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2>Retrospectiva ${e(y)}</h2><select style="width:auto" data-a="year">${ys.map(k=>`<option ${k===y?'selected':''}>${k}</option>`).join('')}</select></div>
+ <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"><div class="card stat"><b>${l.length}</b>livros</div><div class="card stat"><b>${pg}</b>páginas</div><div class="card stat"><b>${av?av.toFixed(1):'–'}</b>nota média</div><div class="card stat"><b style="font-size:20px">${tg?e(tg[0]):'–'}</b>gênero favorito</div></div>
+ ${best?`<p class="card" style="margin-bottom:16px">⭐ Melhor avaliado: <b>${e(best.title)}</b> (${avg(best).toFixed(1)})</p>`:''}
+ <div class="books">${l.map(b=>`<a class="bk" href="#livro-${b.id}" style="text-decoration:none;color:inherit"><div class="cv">${cov(b)}</div><h3>${e(b.title)}</h3><p>${fd(b.finishedAt)}</p><span style="color:var(--p2)">${avg(b)?stars(avg(b)):''}</span></a>`).join('')}</div>`}
+
+/* ---------- notes ---------- */
+function watch(id){if(watchId===id)return renderNotes();unwatch();watchId=id;unN=sub('books/'+id+'/notes',r=>{notes=r.sort((a,b)=>a.at<b.at?1:-1);renderNotes()})}
+function unwatch(){unN&&unN();unN=null;watchId=null;notes=[]}
+function renderNotes(){const n=$('#notes');if(n)n.innerHTML=notes.length?notes.map(x=>`<div class="note"><small><b>${e(nm(x.by))}</b> · ${fd(x.at)} ${x.by===me.id?`· <a href="#" data-a="delnote" data-id="${x.id}">apagar</a>`:''}</small><div>${e(x.text).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p style="color:var(--mut)">Nenhuma anotação ainda. Comecem a conversa!</p>'}
+
+/* ---------- form ---------- */
+function form(b){b=b||{};window.pickedCover='';modal(`<h3>${b.id?'Editar livro':'Novo livro'}</h3>
+ <label>Buscar automaticamente (Open Library e Google Books)</label><div class="row"><input id="fq" placeholder="Ex.: Orgulho e Preconceito, Jane Austen"><button class="btn alt" style="flex:none" data-a="auto">🔎 Buscar</button></div><div id="res"></div>
+ <label>Título *</label><input id="ft" value="${e(b.title)}"><label>Autor *</label><input id="fa" value="${e(b.author)}">
+ <label>Sinopse</label><textarea id="fy" rows="4">${e(b.synopsis)}</textarea>
+ <div class="row"><div><label>Gênero</label><input id="fg2" value="${e(b.genre)}"></div><div><label>Ano</label><input id="fyr" type="number" value="${b.year||''}"></div></div>
+ <div class="row"><div><label>Páginas</label><input id="fp" type="number" min="0" value="${b.pages||''}"></div><div><label>Capítulos</label><input id="fc" type="number" min="0" value="${b.chapters||''}"></div></div>
+ <label>Status</label><select id="fst">${Object.entries(ST).map(([k,t])=>`<option value="${k}" ${(b.status||'disponivel')===k?'selected':''}>${t}</option>`).join('')}</select>
+ <label>Capa (imagem)</label><input id="fcv" type="file" accept="image/*"><div class="row" style="margin-top:16px"><button class="btn alt" data-a="close">Cancelar</button><button class="btn" data-a="save" data-id="${b.id||''}">Salvar</button></div>`)}
+const rf=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const w=Math.min(320,i.width),c=document.createElement('canvas');c.width=w;c.height=Math.round(i.height*w/i.width);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};i.src=r.result};r.readAsDataURL(file)});
+let hits=[];
+async function auto(){
+ const q=$('#fq').value.trim();if(!q)return toast('Digite o título (e o autor, se puder).');
+ $('#res').innerHTML='<p style="color:var(--mut)">Buscando no Open Library e no Google Books…</p>';
+ try{hits=await api('GET','/api/lookup?q='+encodeURIComponent(q));
+  $('#res').innerHTML=hits.length?hits.map((h,i)=>`<div class="mini" style="margin:8px 0;cursor:pointer" data-a="use" data-id="${i}"><div class="cv" style="width:44px">${h.cover?`<img src="${e(h.cover)}" alt="" referrerpolicy="no-referrer">`:'<div class="ph"></div>'}</div><div><b>${e(h.title)}</b><br><small style="color:var(--mut)">${e(h.author)} · ${e(h.year||'')} · ${e(h.source)}</small></div></div>`).join(''):'<p style="color:var(--mut)">Nada encontrado. Preencha manualmente.</p>'}
+ catch(x){$('#res').innerHTML='<p style="color:#a12b2b">A busca não respondeu. Preencha manualmente.</p>'}}
+function useHit(i){const h=hits[i],s=(k,v)=>{if(v)$(k).value=v};s('#ft',h.title);s('#fa',h.author);s('#fy',h.synopsis);s('#fg2',h.genre);s('#fyr',h.year);s('#fp',h.pages);window.pickedCover=h.cover||'';$('#res').innerHTML='<p style="color:var(--mut)">Dados preenchidos. Confira e edite antes de salvar.</p>'}
+async function save(id){
+ const t=$('#ft').value.trim(),a=$('#fa').value.trim();if(!t||!a)return toast('Título e autor são obrigatórios.');
+ const n=i=>parseInt($(i).value)||null,o={title:t,author:a,synopsis:$('#fy').value.trim(),genre:$('#fg2').value.trim(),year:n('#fyr'),pages:n('#fp'),chapters:n('#fc'),status:$('#fst').value};
+ const f=$('#fcv').files[0];if(f)o.cover=await rf(f);else if(window.pickedCover)o.cover=window.pickedCover;window.pickedCover='';
+ const old=books.find(b=>b.id===id);if(old&&old.status!==o.status){if(o.status==='escolhido')o.chosenAt=new Date().toISOString();if(o.status==='concluido')o.finishedAt=new Date().toISOString();if(o.status==='disponivel'){o.chosenAt=null;o.finishedAt=null}}
+ if(!id){id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);Object.assign(o,{createdAt:new Date().toISOString(),cover:o.cover||''});if(o.status==='escolhido')o.chosenAt=new Date().toISOString();await W(()=>bookRef(id).set(o),'Livro adicionado à estante.')}
+ else await W(()=>bookRef(id).update(o),'Livro atualizado.');closeM()}
+
+/* ---------- sorteio ---------- */
+async function spin(){
+ const pool=books.filter(b=>b.status==='disponivel');if(!pool.length||spinning)return;spinning=true;$('#spinb').style.display='none';
+ const win=pool[Math.floor(Math.random()*pool.length)];let d=60;
+ for(let n=0;n<24;n++){const b=n===23?win:pool[Math.floor(Math.random()*pool.length)],s=$('#stage');if(!s){spinning=false;return}s.innerHTML=`<div class="slot cv">${cov(b)}<p class="serif">${e(b.title)}</p></div>`;await sleep(d);d*=1.08}
+ spinning=false;const s=$('#stage');if(!s)return;
+ s.innerHTML=`<div class="reveal"><div class="cv">${cov(win)}</div><div style="max-width:340px"><h2>${e(win.title)}</h2><p style="color:var(--mut)">${e(win.author)}</p><p>${e(win.synopsis)||'<i>Sem sinopse.</i>'}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="pick" data-id="${win.id}">Confirmar</button><button class="btn alt" data-a="cancel">Cancelar</button></div></div></div>`}
+async function pick(id){
+ const b=books.find(x=>x.id===id);if(!b||b.status!=='disponivel')return toast('Esse livro já não está disponível.');
+ const ok=await W(()=>bookRef(id).update({status:'escolhido',chosenAt:new Date().toISOString(),next:false,page:0}),'Leitura iniciada! 🎉');if(ok)location.hash='leitura'}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',async ev=>{
+ const t=ev.target.closest('[data-a]');if(!t||t.tagName==='SELECT'||t.tagName==='INPUT')return;const a=t.dataset.a,id=t.dataset.id,b=books.find(x=>x.id===id);
+ if(a==='delnote'||t.tagName==='A')ev.preventDefault();
+ if(a==='close')closeM();
+ else if(a==='yes'){const f=cb;closeM();f&&f()}
+ else if(a==='add')form();else if(a==='edit')form(b);else if(a==='auto')auto();else if(a==='use')useHit(+id);else if(a==='save')save(id);
+ else if(a==='del')ask(`Excluir “${e(b.title)}” da estante?`,'Excluir',()=>W(()=>bookRef(id).delete(),'Livro excluído.'));
+ else if(a==='next'){await W(async()=>{for(const x of books.filter(y=>y.next&&y.id!==id))await bookRef(x.id).update({next:false});await bookRef(id).update({next:!b.next})},b.next?'Removido de próxima leitura.':'Marcado como próxima leitura.')}
+ else if(a==='ret')W(()=>bookRef(id).update({status:'disponivel',chosenAt:null,finishedAt:null,next:false}),'Livro devolvido à estante.');
+ else if(a==='done')ask(`Concluir a leitura de “${e(b.title)}”?`,'Concluir',()=>W(()=>bookRef(id).update({status:'concluido',finishedAt:new Date().toISOString()}),'Leitura concluída! 🎀'));
+ else if(a==='rate')W(()=>bookRef(id).update({rate:+t.dataset.n}),'Avaliação salva.');
+ else if(a==='note'){const x=$('#nt').value.trim();if(!x)return toast('Escreva algo antes de salvar.');if(await W(()=>api('POST','/api/doc?col='+col('books/'+id+'/notes'),{text:x}),'Anotação salva.'))$('#nt').value=''}
+ else if(a==='delnote')ask('Apagar esta anotação?','Apagar',()=>W(()=>api('DELETE','/api/doc?col='+col('books/'+watchId+'/notes')+'&id='+id),'Anotação apagada.'));
+ else if(a==='spin')spin();else if(a==='cancel'){$('#stage').innerHTML='<span style="font-size:60px">🎲</span>';$('#spinb').style.display='';toast('Sorteio cancelado. Nada foi alterado.')}
+ else if(a==='pick')pick(id);
+});
+document.addEventListener('change',ev=>{const t=ev.target,a=t.dataset?.a;
+ if(a==='page')W(()=>bookRef(t.dataset.id).update({page:+t.value||0}),'Progresso salvo.');
+ if(a==='year'){F.y=t.value;t.blur();draw()}
+ if(t.id==='fs'){F.st=t.value;grid()}if(t.id==='fg'){F.g=t.value;grid()}});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){F.q=ev.target.value;grid()}});
+</script></body></html>
+
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+ENV NODE_ENV=production DATA_DIR=/data
+EXPOSE 3000
+CMD ["node","server.js"]
+
+{
+  "name": "dupla-reads",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+{
+  "name": "dupla-reads",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "dupla-reads",
+      "version": "1.0.0",
+      "license": "ISC",
+      "dependencies": {
+        "better-sqlite3": "^13.2.0",
+        "express": "^5.3.0"
+      }
+    },
+    "node_modules/accepts": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/accepts/-/accepts-2.0.0.tgz",
+      "integrity": "sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng==",
+      "license": "MIT",
+      "dependencies": {
+        "mime-types": "^3.0.0",
+        "negotiator": "^1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/better-sqlite3": {
+      "version": "13.2.0",
+      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-13.2.0.tgz",
+      "integrity": "sha512-Z8Q/9x/uNyKxA1v4FNodyItRVRw1TeKBrmj32JhxhR0ceNcBY+wMobt/Bv7M7TzwPAXjnZRtNaEsATnUZSKWZQ==",
+      "license": "MIT",
+      "dependencies": {
+        "node-addon-api": "^8.0.0"
+      },
+      "engines": {
+        "node": ">=22"
+      }
+    },
+    "node_modules/body-parser": {
+      "version": "2.4.0",
+      "resolved": "https://registry.npmjs.org/body-parser/-/body-parser-2.4.0.tgz",
+      "integrity": "sha512-Ifk1KcLrxaGt1occQagQNFNNOqRt1LFuehEnHHzB8Z6cRgIxRU1TBaiIsUiCdA+gy5PL7Y1IX31DNKkRmxtXjQ==",
+      "license": "MIT",
+      "dependencies": {
+        "bytes": "^3.1.2",
+        "content-type": "^2.1.0",
+        "debug": "^4.4.3",
+        "http-errors": "^2.0.1",
+        "iconv-lite": "^0.7.3",
+        "on-finished": "^2.4.1",
+        "qs": "^6.16.1",
+        "raw-body": "^3.0.2",
+        "type-is": "^2.1.0"
+      },
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/bytes": {
+      "version": "3.1.2",
+      "resolved": "https://registry.npmjs.org/bytes/-/bytes-3.1.2.tgz",
+      "integrity": "sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/call-bind-apply-helpers": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
+      "integrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "function-bind": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/call-bound": {
+      "version": "1.0.4",
+      "resolved": "https://registry.npmjs.org/call-bound/-/call-bound-1.0.4.tgz",
+      "integrity": "sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.2",
+        "get-intrinsic": "^1.3.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/content-disposition": {
+      "version": "2.0.1",
+      "resolved": "https://registry.npmjs.org/content-disposition/-/content-disposition-2.0.1.tgz",
+      "integrity": "sha512-e+H0ZXHSWYrENhQzw1LPuP4oF5MzVKmDU6d3hxlvaPEYLLg62MxtQNPRx4SYSuYJSBUgnQIG4HIN2tEtNv7Dog==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/content-type": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/content-type/-/content-type-2.1.0.tgz",
+      "integrity": "sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/cookie": {
+      "version": "0.7.2",
+      "resolved": "https://registry.npmjs.org/cookie/-/cookie-0.7.2.tgz",
+      "integrity": "sha512-yki5XnKuf750l50uGTllt6kKILY4nQ1eNIQatoXEByZ5dWgnKqbnqmTrBE5B4N7lrMJKQ2ytWMiTO2o0v6Ew/w==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/cookie-signature": {
+      "version": "1.2.2",
+      "resolved": "https://registry.npmjs.org/cookie-signature/-/cookie-signature-1.2.2.tgz",
+      "integrity": "sha512-D76uU73ulSXrD1UXF4KE2TMxVVwhsnCgfAyTg9k8P6KGZjlXKrOLe4dJQKI3Bxi5wjesZoFXJWElNWBjPZMbhg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=6.6.0"
+      }
+    },
+    "node_modules/debug": {
+      "version": "4.4.3",
+      "resolved": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+      "integrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
+      "license": "MIT",
+      "dependencies": {
+        "ms": "^2.1.3"
+      },
+      "engines": {
+        "node": ">=6.0"
+      },
+      "peerDependenciesMeta": {
+        "supports-color": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/depd": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/depd/-/depd-2.0.0.tgz",
+      "integrity": "sha512-g7nH6P6dyDioJogAAGprGpCtVImJhpPk/roCzdb3fIh61/s/nPsfR6onyMwkCAR/OlC3yBC0lESvUoQEAssIrw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/dunder-proto": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+      "integrity": "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.1",
+        "es-errors": "^1.3.0",
+        "gopd": "^1.2.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/ee-first": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz",
+      "integrity": "sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==",
+      "license": "MIT"
+    },
+    "node_modules/encodeurl": {
+      "version": "2.0.3",
+      "resolved": "https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.3.tgz",
+      "integrity": "sha512-mIteYONiEfc4xWf2F1WXovh1c8npzS00vNeiUPdwFF+QlVJni+gNvpQltLMQhob8rew/bWWc/bGTuUr0EUGt0w==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/es-define-property": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+      "integrity": "sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-errors": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+      "integrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/es-object-atoms": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
+      "integrity": "sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/escape-html": {
+      "version": "1.0.3",
+      "resolved": "https://registry.npmjs.org/escape-html/-/escape-html-1.0.3.tgz",
+      "integrity": "sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==",
+      "license": "MIT"
+    },
+    "node_modules/etag": {
+      "version": "1.8.1",
+      "resolved": "https://registry.npmjs.org/etag/-/etag-1.8.1.tgz",
+      "integrity": "sha512-aIL5Fx7mawVa300al2BnEE4iNvo1qETxLrPI/o05L7z6go7fCw1J6EQmbK4FmJ2AS7kgVF/KEZWufBfdClMcPg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/express": {
+      "version": "5.3.0",
+      "resolved": "https://registry.npmjs.org/express/-/express-5.3.0.tgz",
+      "integrity": "sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE2okKouWj8VwJ+ztskSiXoBnCSJqfKT+cVPJhuJqe9YLbY425+Zh00g==",
+      "license": "MIT",
+      "dependencies": {
+        "accepts": "^2.0.0",
+        "body-parser": "^2.3.0",
+        "content-disposition": "^2.0.1",
+        "content-type": "^2.0.0",
+        "cookie": "^0.7.1",
+        "cookie-signature": "^1.2.1",
+        "debug": "^4.4.0",
+        "depd": "^2.0.0",
+        "encodeurl": "^2.0.0",
+        "escape-html": "^1.0.3",
+        "etag": "^1.8.1",
+        "finalhandler": "^2.1.0",
+        "fresh": "^2.0.0",
+        "http-errors": "^2.0.0",
+        "merge-descriptors": "^2.0.0",
+        "mime-types": "^3.0.0",
+        "on-finished": "^2.4.1",
+        "once": "^1.4.0",
+        "parseurl": "^1.3.3",
+        "proxy-addr": "^2.0.8",
+        "qs": "^6.16.0",
+        "range-parser": "^1.2.1",
+        "router": "^2.2.0",
+        "send": "^1.1.0",
+        "serve-static": "^2.2.0",
+        "statuses": "^2.0.1",
+        "type-is": "^2.1.0",
+        "vary": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/finalhandler": {
+      "version": "2.1.1",
+      "resolved": "https://registry.npmjs.org/finalhandler/-/finalhandler-2.1.1.tgz",
+      "integrity": "sha512-S8KoZgRZN+a5rNwqTxlZZePjT/4cnm0ROV70LedRHZ0p8u9fRID0hJUZQpkKLzro8LfmC8sx23bY6tVNxv8pQA==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "^4.4.0",
+        "encodeurl": "^2.0.0",
+        "escape-html": "^1.0.3",
+        "on-finished": "^2.4.1",
+        "parseurl": "^1.3.3",
+        "statuses": "^2.0.1"
+      },
+      "engines": {
+        "node": ">= 18.0.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/forwarded": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz",
+      "integrity": "sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/fresh": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/fresh/-/fresh-2.0.0.tgz",
+      "integrity": "sha512-Rx/WycZ60HOaqLKAi6cHRKKI7zxWbJ31MhntmtwMoaTeF7XFH9hhBp8vITaMidfljRQ6eYWCKkaTK+ykVJHP2A==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/function-bind": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+      "integrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/get-intrinsic": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
+      "integrity": "sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bind-apply-helpers": "^1.0.2",
+        "es-define-property": "^1.0.1",
+        "es-errors": "^1.3.0",
+        "es-object-atoms": "^1.1.1",
+        "function-bind": "^1.1.2",
+        "get-proto": "^1.0.1",
+        "gopd": "^1.2.0",
+        "has-symbols": "^1.1.0",
+        "hasown": "^2.0.2",
+        "math-intrinsics": "^1.1.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/get-proto": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+      "integrity": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==",
+      "license": "MIT",
+      "dependencies": {
+        "dunder-proto": "^1.0.1",
+        "es-object-atoms": "^1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/gopd": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
+      "integrity": "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/has-symbols": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+      "integrity": "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/hasown": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz",
+      "integrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
+      "license": "MIT",
+      "dependencies": {
+        "function-bind": "^1.1.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/http-errors": {
+      "version": "2.0.1",
+      "resolved": "https://registry.npmjs.org/http-errors/-/http-errors-2.0.1.tgz",
+      "integrity": "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==",
+      "license": "MIT",
+      "dependencies": {
+        "depd": "~2.0.0",
+        "inherits": "~2.0.4",
+        "setprototypeof": "~1.2.0",
+        "statuses": "~2.0.2",
+        "toidentifier": "~1.0.1"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/iconv-lite": {
+      "version": "0.7.3",
+      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.3.tgz",
+      "integrity": "sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==",
+      "license": "MIT",
+      "dependencies": {
+        "safer-buffer": ">= 2.1.2 < 3.0.0"
+      },
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/inherits": {
+      "version": "2.0.4",
+      "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+      "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
+      "license": "ISC"
+    },
+    "node_modules/ipaddr.js": {
+      "version": "1.9.1",
+      "resolved": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-1.9.1.tgz",
+      "integrity": "sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.10"
+      }
+    },
+    "node_modules/is-promise": {
+      "version": "4.0.0",
+      "resolved": "https://registry.npmjs.org/is-promise/-/is-promise-4.0.0.tgz",
+      "integrity": "sha512-hvpoI6korhJMnej285dSg6nu1+e6uxs7zG3BYAm5byqDsgJNWwxzM6z6iZiAgQR4TJ30JmBTOwqZUw3WlyH3AQ==",
+      "license": "MIT"
+    },
+    "node_modules/math-intrinsics": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+      "integrity": "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      }
+    },
+    "node_modules/media-typer": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/media-typer/-/media-typer-1.1.1.tgz",
+      "integrity": "sha512-yz3xRaG20c6/BOzvYoDaGtPmGscs7YivItZEEqe6GbwNfHuxu9YNmvnEkMzKldAGY4/80pRcQRZSEnhquk9XuQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/merge-descriptors": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/merge-descriptors/-/merge-descriptors-2.0.0.tgz",
+      "integrity": "sha512-Snk314V5ayFLhp3fkUREub6WtjBfPdCPY1Ln8/8munuLuiYhsABgBVWsozAG+MWMbVEvcdcpbi9R7ww22l9Q3g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/sindresorhus"
+      }
+    },
+    "node_modules/mime-db": {
+      "version": "1.54.0",
+      "resolved": "https://registry.npmjs.org/mime-db/-/mime-db-1.54.0.tgz",
+      "integrity": "sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      }
+    },
+    "node_modules/mime-types": {
+      "version": "3.0.2",
+      "resolved": "https://registry.npmjs.org/mime-types/-/mime-types-3.0.2.tgz",
+      "integrity": "sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==",
+      "license": "MIT",
+      "dependencies": {
+        "mime-db": "^1.54.0"
+      },
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/ms": {
+      "version": "2.1.3",
+      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+      "license": "MIT"
+    },
+    "node_modules/negotiator": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/negotiator/-/negotiator-1.1.0.tgz",
+      "integrity": "sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==",
+      "license": "MIT",
+      "dependencies": {
+        "content-type": "^2.1.0"
+      },
+      "engines": {
+        "node": ">=18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/node-addon-api": {
+      "version": "8.9.2",
+      "resolved": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz",
+      "integrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==",
+      "license": "MIT",
+      "engines": {
+        "node": "^18 || ^20 || >= 21"
+      }
+    },
+    "node_modules/object-inspect": {
+      "version": "1.14.0",
+      "resolved": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.14.0.tgz",
+      "integrity": "sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/on-finished": {
+      "version": "2.4.2",
+      "resolved": "https://registry.npmjs.org/on-finished/-/on-finished-2.4.2.tgz",
+      "integrity": "sha512-ATWUv387i+nLD49EiDoOft5scf32Vsdz3ktrQJG9bi7jRFmaXTssvyvj1EmeKVVgvesbqUtvQQvaS2TpTukAZQ==",
+      "license": "MIT",
+      "dependencies": {
+        "ee-first": "1.1.1"
+      },
+      "engines": {
+        "node": ">= 0.8"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/once": {
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+      "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
+      "license": "ISC",
+      "dependencies": {
+        "wrappy": "1"
+      }
+    },
+    "node_modules/parseurl": {
+      "version": "1.3.3",
+      "resolved": "https://registry.npmjs.org/parseurl/-/parseurl-1.3.3.tgz",
+      "integrity": "sha512-CiyeOxFT/JZyN5m0z9PfXw4SCBJ6Sygz1Dpl0wqjlhDEGGBP1GnsUVEL0p63hoG1fcj3fHynXi9NYO4nWOL+qQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/path-to-regexp": {
+      "version": "8.4.2",
+      "resolved": "https://registry.npmjs.org/path-to-regexp/-/path-to-regexp-8.4.2.tgz",
+      "integrity": "sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA==",
+      "license": "MIT",
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/proxy-addr": {
+      "version": "2.0.8",
+      "resolved": "https://registry.npmjs.org/proxy-addr/-/proxy-addr-2.0.8.tgz",
+      "integrity": "sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ==",
+      "license": "MIT",
+      "dependencies": {
+        "forwarded": "0.2.0",
+        "ipaddr.js": "1.9.1"
+      },
+      "engines": {
+        "node": ">= 0.10"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/qs": {
+      "version": "6.17.2",
+      "resolved": "https://registry.npmjs.org/qs/-/qs-6.17.2.tgz",
+      "integrity": "sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==",
+      "license": "BSD-3-Clause",
+      "dependencies": {
+        "es-define-property": "^1.0.1",
+        "side-channel": "^1.1.1"
+      },
+      "engines": {
+        "node": ">=0.6"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/range-parser": {
+      "version": "1.3.0",
+      "resolved": "https://registry.npmjs.org/range-parser/-/range-parser-1.3.0.tgz",
+      "integrity": "sha512-hek2mFQpPuI4E1BBKrSto+BU3e3x4xuarsbiwr3+lf7p44juvFMV0XFWQAP3xUyqXA4RrXLIoaSUGbSt056ZMw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.6"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/raw-body": {
+      "version": "3.0.2",
+      "resolved": "https://registry.npmjs.org/raw-body/-/raw-body-3.0.2.tgz",
+      "integrity": "sha512-K5zQjDllxWkf7Z5xJdV0/B0WTNqx6vxG70zJE4N0kBs4LovmEYWJzQGxC9bS9RAKu3bgM40lrd5zoLJ12MQ5BA==",
+      "license": "MIT",
+      "dependencies": {
+        "bytes": "~3.1.2",
+        "http-errors": "~2.0.1",
+        "iconv-lite": "~0.7.0",
+        "unpipe": "~1.0.0"
+      },
+      "engines": {
+        "node": ">= 0.10"
+      }
+    },
+    "node_modules/router": {
+      "version": "2.3.0",
+      "resolved": "https://registry.npmjs.org/router/-/router-2.3.0.tgz",
+      "integrity": "sha512-bpowRfGjEPe8t9R6fJIzhwmyCGAXwKvxBUsgJm+bJukwdcWmUXbMo7p22w7aYmQBPQTUMNqMV39YX0kMou3z8w==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "^4.4.0",
+        "depd": "^2.0.0",
+        "is-promise": "^4.0.0",
+        "parseurl": "^1.3.3",
+        "path-to-regexp": "^8.0.0"
+      },
+      "engines": {
+        "node": ">= 18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/safer-buffer": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+      "integrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
+      "license": "MIT"
+    },
+    "node_modules/send": {
+      "version": "1.2.1",
+      "resolved": "https://registry.npmjs.org/send/-/send-1.2.1.tgz",
+      "integrity": "sha512-1gnZf7DFcoIcajTjTwjwuDjzuz4PPcY2StKPlsGAQ1+YH20IRVrBaXSWmdjowTJ6u8Rc01PoYOGHXfP1mYcZNQ==",
+      "license": "MIT",
+      "dependencies": {
+        "debug": "^4.4.3",
+        "encodeurl": "^2.0.0",
+        "escape-html": "^1.0.3",
+        "etag": "^1.8.1",
+        "fresh": "^2.0.0",
+        "http-errors": "^2.0.1",
+        "mime-types": "^3.0.2",
+        "ms": "^2.1.3",
+        "on-finished": "^2.4.1",
+        "range-parser": "^1.2.1",
+        "statuses": "^2.0.2"
+      },
+      "engines": {
+        "node": ">= 18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/serve-static": {
+      "version": "2.2.1",
+      "resolved": "https://registry.npmjs.org/serve-static/-/serve-static-2.2.1.tgz",
+      "integrity": "sha512-xRXBn0pPqQTVQiC8wyQrKs2MOlX24zQ0POGaj0kultvoOCstBQM5yvOhAVSUwOMjQtTvsPWoNCHfPGwaaQJhTw==",
+      "license": "MIT",
+      "dependencies": {
+        "encodeurl": "^2.0.0",
+        "escape-html": "^1.0.3",
+        "parseurl": "^1.3.3",
+        "send": "^1.2.0"
+      },
+      "engines": {
+        "node": ">= 18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/setprototypeof": {
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz",
+      "integrity": "sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==",
+      "license": "ISC"
+    },
+    "node_modules/side-channel": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/side-channel/-/side-channel-1.1.1.tgz",
+      "integrity": "sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "object-inspect": "^1.13.4",
+        "side-channel-list": "^1.0.1",
+        "side-channel-map": "^1.0.1",
+        "side-channel-weakmap": "^1.0.2"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/side-channel-list": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz",
+      "integrity": "sha512-mjn/0bi/oUURjc5Xl7IaWi/OJJJumuoJFQJfDDyO46+hBWsfaVM65TBHq2eoZBhzl9EchxOijpkbRC8SVBQU0w==",
+      "license": "MIT",
+      "dependencies": {
+        "es-errors": "^1.3.0",
+        "object-inspect": "^1.13.4"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/side-channel-map": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/side-channel-map/-/side-channel-map-1.0.1.tgz",
+      "integrity": "sha512-VCjCNfgMsby3tTdo02nbjtM/ewra6jPHmpThenkTYh8pG9ucZ/1P8So4u4FGBek/BjpOVsDCMoLA/iuBKIFXRA==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bound": "^1.0.2",
+        "es-errors": "^1.3.0",
+        "get-intrinsic": "^1.2.5",
+        "object-inspect": "^1.13.3"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/side-channel-weakmap": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/side-channel-weakmap/-/side-channel-weakmap-1.0.2.tgz",
+      "integrity": "sha512-WPS/HvHQTYnHisLo9McqBHOJk2FkHO/tlpvldyrnem4aeQp4hai3gythswg6p01oSoTl58rcpiFAjF2br2Ak2A==",
+      "license": "MIT",
+      "dependencies": {
+        "call-bound": "^1.0.2",
+        "es-errors": "^1.3.0",
+        "get-intrinsic": "^1.2.5",
+        "object-inspect": "^1.13.3",
+        "side-channel-map": "^1.0.1"
+      },
+      "engines": {
+        "node": ">= 0.4"
+      },
+      "funding": {
+        "url": "https://github.com/sponsors/ljharb"
+      }
+    },
+    "node_modules/statuses": {
+      "version": "2.0.2",
+      "resolved": "https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz",
+      "integrity": "sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/toidentifier": {
+      "version": "1.0.1",
+      "resolved": "https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz",
+      "integrity": "sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.6"
+      }
+    },
+    "node_modules/type-is": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/type-is/-/type-is-2.1.0.tgz",
+      "integrity": "sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==",
+      "license": "MIT",
+      "dependencies": {
+        "content-type": "^2.0.0",
+        "media-typer": "^1.1.0",
+        "mime-types": "^3.0.0"
+      },
+      "engines": {
+        "node": ">= 18"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/unpipe": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/unpipe/-/unpipe-1.0.0.tgz",
+      "integrity": "sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/vary": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/vary/-/vary-1.1.2.tgz",
+      "integrity": "sha512-BNGbWLfd0eUPabhkXUVm0j8uuvREyTh5ovRa/dyow/BqAbZJyC+5fU+IzQOzmAKzYqYRAISoRhdQr3eIZ/PXqg==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 0.8"
+      }
+    },
+    "node_modules/wrappy": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+      "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
+      "license": "ISC"
+    }
+  }
+}
+
+# Dupla Reads
+
+Site de clube do livro para duas pessoas: estante compartilhada, sorteador, leitura atual com anotações e avaliações, retrospectivas.
+Node + Express + SQLite. Login só para as duas contas definidas nas variáveis de ambiente (não existe cadastro).
+
+## Rodar no computador
+1. Instale o Node 20 ou mais novo.
+2. `npm install`
+3. Copie `.env.example` para `.env` e preencha e-mails e senhas das duas.
+4. `npm run dev` e abra http://localhost:3000
+
+## Colocar no ar (exemplo: Railway ou Render, com disco persistente)
+1. Suba esta pasta para um repositório privado no GitHub.
+2. Crie um serviço web a partir do repositório (o `Dockerfile` já está pronto).
+3. Cadastre as variáveis do `.env.example` no painel (use `DATA_DIR=/data`).
+4. Crie um **volume/disco persistente** montado em `/data`. Sem ele o banco some a cada deploy.
+5. Abra o endereço gerado e entre com os e-mails e senhas que você definiu.
+
+Backup: copie o arquivo `duplareads.db` da pasta de dados de tempos em tempos.
+
+const express = require('express');
+const Database = require('better-sqlite3');
+const crypto = require('crypto');
+const path = require('path');
+const fs = require('fs');
+
+const PORT = process.env.PORT || 3000;
+const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const SECRET = process.env.SESSION_SECRET;
+const PROD = process.env.NODE_ENV === 'production';
+if (!SECRET || SECRET.length < 16) { console.error('Defina SESSION_SECRET (16+ caracteres).'); process.exit(1); }
+
+// Apenas duas usuárias, definidas por variáveis de ambiente. Não existe cadastro.
+const USERS = [1, 2].map(n => ({
+  id: 'u' + n,
+  email: (process.env[`USER${n}_EMAIL`] || '').trim().toLowerCase(),
+  name: process.env[`USER${n}_NAME`] || `Leitora ${n}`,
+  pass: process.env[`USER${n}_PASSWORD`] || ''
+}));
+if (USERS.some(u => !u.email || u.pass.length < 8)) {
+  console.error('Defina USER1_EMAIL/USER1_PASSWORD e USER2_EMAIL/USER2_PASSWORD (senha com 8+ caracteres).'); process.exit(1);
+}
+
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const db = new Database(path.join(DATA_DIR, 'duplareads.db'));
+db.pragma('journal_mode = WAL');
+db.exec('CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (col, id))');
+const q = {
+  list: db.prepare('SELECT id, data FROM docs WHERE col = ?'),
+  get: db.prepare('SELECT data FROM docs WHERE col = ? AND id = ?'),
+  put: db.prepare('INSERT INTO docs (col,id,data) VALUES (?,?,?) ON CONFLICT(col,id) DO UPDATE SET data = excluded.data'),
+  del: db.prepare('DELETE FROM docs WHERE col = ? AND id = ?'),
+  delCol: db.prepare('DELETE FROM docs WHERE col = ?')
+};
+
+const sha = s => crypto.createHash('sha256').update(String(s)).digest();
+const same = (a, b) => crypto.timingSafeEqual(sha(a), sha(b));
+const sign = v => crypto.createHmac('sha256', SECRET).update(v).digest('base64url');
+const COOKIE = 'dr_session', WEEKS = 8 * 7 * 864e5;
+
+function readUser(req) {
+  const c = (req.headers.cookie || '').split(/;\s*/).find(x => x.startsWith(COOKIE + '='));
+  if (!c) return null;
+  const [uid, exp, mac] = decodeURIComponent(c.slice(COOKIE.length + 1)).split('.');
+  if (!mac || !same(sign(uid + '.' + exp), mac) || Date.now() > +exp) return null;
+  return USERS.find(u => u.id === uid) || null;
+}
+const auth = (req, res, next) => { const u = readUser(req); if (!u) return res.status(401).json({ error: 'login' }); req.user = u; next(); };
+
+const app = express();
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '2mb' }));
+app.use((req, res, next) => { // proteção contra requisições de outros sites
+  if (req.method !== 'GET' && !(req.headers['content-type'] || '').includes('application/json')) return res.status(415).end();
+  next();
+});
+
+const tries = new Map();
+app.post('/api/login', (req, res) => {
+  const ip = req.ip, t = tries.get(ip) || { n: 0, at: Date.now() };
+  if (Date.now() - t.at > 9e5) { t.n = 0; t.at = Date.now(); }
+  if (t.n >= 10) return res.status(429).json({ error: 'Muitas tentativas. Aguarde 15 minutos.' });
+  const email = String(req.body.email || '').trim().toLowerCase(), pass = String(req.body.password || '');
+  const u = USERS.find(x => x.email === email);
+  const ok = u && same(u.pass, pass);
+  if (!ok) { t.n++; tries.set(ip, t); return res.status(401).json({ error: 'E-mail ou senha incorretos.' }); }
+  const exp = Date.now() + WEEKS, val = u.id + '.' + exp;
+  res.cookie(COOKIE, val + '.' + sign(val), { httpOnly: true, sameSite: 'lax', secure: PROD, maxAge: WEEKS });
+  res.json({ id: u.id, name: u.name });
+});
+app.post('/api/logout', (req, res) => { res.clearCookie(COOKIE); res.json({ ok: true }); });
+app.get('/api/me', auth, (req, res) => res.json({ id: req.user.id, name: req.user.name, members: USERS.map(u => ({ id: u.id, name: u.name })) }));
+
+// Coleções permitidas: books e books/<id>/notes
+const COL = /^books(\/[A-Za-z0-9]{1,40}\/notes)?$/, ID = /^[A-Za-z0-9]{1,40}$/;
+const chk = (req, res, next) => {
+  const { col, id } = req.query;
+  if (!COL.test(col || '') || (id !== undefined && !ID.test(id))) return res.status(400).json({ error: 'inválido' });
+  next();
+};
+const rows = col => q.list.all(col).map(r => ({ id: r.id, ...JSON.parse(r.data) }));
+const clean = d => { const o = { ...d }; delete o.id; return o; };
+
+app.get('/api/docs', auth, chk, (req, res) => res.json(rows(req.query.col)));
+const putDoc = (req, res, id) => {
+  const { col } = req.query, data = clean(req.body);
+  if (col.endsWith('/notes')) { data.by = req.user.id; data.at = new Date().toISOString(); }
+  else if (!data.createdBy) data.createdBy = req.user.id;
+  q.put.run(col, id, JSON.stringify(data)); res.json({ id });
+};
+app.put('/api/doc', auth, chk, (req, res) => putDoc(req, res, req.query.id));
+app.post('/api/doc', auth, chk, (req, res) => putDoc(req, res, crypto.randomBytes(8).toString('hex')));
+app.patch('/api/doc', auth, chk, (req, res) => {
+  const { col, id } = req.query, cur = q.get.get(col, id);
+  if (!cur) return res.status(404).json({ error: 'não encontrado' });
+  const data = { ...JSON.parse(cur.data), ...clean(req.body) };
+  if (req.body.rate != null) { // cada leitora só altera a própria nota
+    const n = Math.max(1, Math.min(5, parseInt(req.body.rate) || 1));
+    data.ratings = { ...(data.ratings || {}), [req.user.id]: n }; delete data.rate;
+  }
+  q.put.run(col, id, JSON.stringify(data)); res.json({ id });
+});
+app.delete('/api/doc', auth, chk, (req, res) => {
+  const { col, id } = req.query;
+  if (col.endsWith('/notes')) {
+    const cur = q.get.get(col, id);
+    if (cur && JSON.parse(cur.data).by !== req.user.id) return res.status(403).json({ error: 'só a autora pode apagar' });
+  } else q.delCol.run(`books/${id}/notes`);
+  q.del.run(col, id); res.json({ ok: true });
+});
+
+// Busca no Open Library + Google Books (feita no servidor)
+const get = async (url) => { const r = await fetch(url, { headers: { 'User-Agent': 'DuplaReads/1.0' }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+app.get('/api/lookup', auth, async (req, res) => {
+  const term = String(req.query.q || '').trim().slice(0, 150);
+  if (!term) return res.json([]);
+  const enc = encodeURIComponent(term), out = [];
+  const [g, o] = await Promise.allSettled([
+    get(`https://www.googleapis.com/books/v1/volumes?q=${enc}&maxResults=6&printType=books${process.env.GOOGLE_BOOKS_KEY ? '&key=' + process.env.GOOGLE_BOOKS_KEY : ''}`),
+    get(`https://openlibrary.org/search.json?q=${enc}&limit=6&fields=title,author_name,first_publish_year,number_of_pages_median,cover_i,subject`)
+  ]);
+  if (g.status === 'fulfilled') for (const it of g.value.items || []) {
+    const v = it.volumeInfo || {}; if (!v.title) continue;
+    const img = (v.imageLinks?.thumbnail || '').replace('http://', 'https://').replace('zoom=1', 'zoom=2');
+    out.push({ source: 'Google Books', title: v.title + (v.subtitle ? ': ' + v.subtitle : ''), author: (v.authors || []).join(', '), synopsis: v.description || '', genre: (v.categories || [])[0] || '', year: parseInt(v.publishedDate) || null, pages: v.pageCount || null, cover: img });
+  }
+  if (o.status === 'fulfilled') for (const d of o.value.docs || []) out.push({ source: 'Open Library', title: d.title, author: (d.author_name || []).join(', '), synopsis: '', genre: (d.subject || [])[0] || '', year: d.first_publish_year || null, pages: d.number_of_pages_median || null, cover: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-L.jpg` : '' });
+  if (!out.length && g.status === 'rejected' && o.status === 'rejected') return res.status(502).json({ error: 'Serviços de busca indisponíveis.' });
+  res.json(out);
+});
+
+app.use(express.static(path.join(__dirname, 'public')));
+app.listen(PORT, () => console.log('Dupla Reads em http://localhost:' + PORT));
